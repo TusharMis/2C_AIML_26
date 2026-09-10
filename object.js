@@ -1,13 +1,17 @@
 let name = "Tushar"
 let roll = 122;
 
-let Student = {
-    name : name,
-    roll : roll
-}
+// let Student = {
+//     name : name,
+//     roll : roll
+// }
 let student = {
     name, 
-    roll
-}
+    roll,
 
-console.log(student.name)
+     display(){
+        console.log(this.name, this.roll);
+    }
+
+}
+student.display()
