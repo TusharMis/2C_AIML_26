@@ -1,8 +1,10 @@
 // ops in js
 class Student{
-    constructor(){
+    constructor(name){
+        this.name = name
         console.log("Hello Student ")
+        console.log(this.name)
     
     }
 }
-let s1 = new Student()
+let s1 = new Student("Tushar")
