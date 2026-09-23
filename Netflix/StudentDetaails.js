@@ -21,6 +21,16 @@ class Student {
         this.marks = marks;
     }
 
+    static Eligibility(){
+        if(Student.marks >= 40){
+            console.log("Student pass! " );
+
+        }
+        else{
+            console.log("Fail! ");
+        }
+    }
+
     static showDetails() {
         console.log("Name:", Student.name);
         console.log("Roll Num:", Student.rollNum);
@@ -31,5 +41,5 @@ class Student {
 Student.name = "Tushar";
 Student.rollNum = 43;
 Student.marks = 60;
-
 Student.showDetails();
+Student.Eligibility();
