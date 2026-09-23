@@ -1,9 +1,9 @@
 :root {
     --netflix-black: #141414;
-    --netflix-red: #99464a;
-    --netflix-red-hover: #c24147;
-    --card-bg: #181818;
-    --card-hover-bg: #262626;
+    --netflix-red: #e40c16;
+    --netflix-red-hover: #dd0812;
+    --card-bg: #2c4e36;
+    --card-hover-bg: #8f73bd;
     --text-primary: #FFFFFF;
     --text-secondary: #E5E5E5;
     --text-muted: #808080;
