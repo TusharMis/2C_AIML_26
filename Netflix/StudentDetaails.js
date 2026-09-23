@@ -1,16 +1,35 @@
-class Student {  
-    constructor(name, rollNum, marks){
-      this.name = name;
-      this.rollNum = rollNum;
-      this.marks = marks;
-   }
+// class Student {  
+//     constructor(name, rollNum, marks){
+//       this.name = name;
+//       this.rollNum = rollNum;
+//       this.marks = marks;
+//    }
 
-   showDetails(){
-    console.log("Name", this.name)
-    console.log("Roll num", this.rollNum)
-    console.log("Marks", this.marks)
-   }
+//     static showDetails(){
+//     console.log("Name", this.name)
+//     console.log("Roll num", this.rollNum)
+//     console.log("Marks", this.marks)
+//    }
+// }
+
+// Student("Tushr", 43, 60)
+// Student.showDetails()
+class Student {
+    constructor(name, rollNum, marks) {
+        this.name = name;
+        this.rollNum = rollNum;
+        this.marks = marks;
+    }
+
+    static showDetails() {
+        console.log("Name:", Student.name);
+        console.log("Roll Num:", Student.rollNum);
+        console.log("Marks:", Student.marks);
+    }
 }
 
-let s1 = new Student("tushar", 23, 90)
-s1.showDetails()
+Student.name = "Tushar";
+Student.rollNum = 43;
+Student.marks = 60;
+
+Student.showDetails();
