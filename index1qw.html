@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Attendance System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .present { background: green; }
+        .absent { background: red; }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Attendance</h2>
+
+    <form id="attendanceForm">
+        <input type="text" id="name"
+            placeholder="Student Name" required>
+
+        <input type="number" id="rollNo"
+            placeholder="Roll Number" required>
+
+        <input type="text" id="subject"
+            placeholder="Subject" required>
+
+        <button type="submit" class="present"
+            data-status="Present">Present</button>
+
+        <button type="submit" class="absent"
+            data-status="Absent">Absent</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const form = document.getElementById('attendanceForm');
+const result = document.getElementById('result');
+
+form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const status = e.submitter.dataset.status;
+
+    const student = {
+        name: document.getElementById('name').value,
+        rollNo: document.getElementById('rollNo').value,
+        subject: document.getElementById('subject').value,
+        status: status
+    };
+
+    const response = await fetch('/attendance', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(student)
+    });
+
+    const data = await response.json();
+
+    result.innerHTML = `
+        <h3>${data.message}</h3>
+        <p>Present: ${data.present}</p>
+        <p>Absent: ${data.absent}</p>
+    `;
+
+    form.reset();
+});
+</script>
+
+</body>
+</html>
